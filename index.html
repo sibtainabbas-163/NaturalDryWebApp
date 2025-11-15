@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaturaDry - Premium Dry Fruits | Pure, Healthy & Fresh</title>
+    <meta name="description"
+        content="Discover premium quality dry fruits at NaturaDry. Pure, healthy, and fresh almonds, cashews, pistachios, walnuts & more delivered to your doorstep.">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage-green: #8B9A7A;
+            --golden-brown: #B8860B;
+            --soft-cream: #F5F5DC;
+            --deep-charcoal: #2F2F2F;
+            --natural-beige: #FAF7F2;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--natural-beige);
+            color: var(--deep-charcoal);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(139, 154, 122, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--sage-green);
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-charcoal);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--sage-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 8px 15px;
+            border: 2px solid var(--sage-green);
+            border-radius: 25px;
+            background: var(--white);
+            font-size: 14px;
+            width: 200px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            width: 250px;
+            box-shadow: 0 0 10px rgba(139, 154, 122, 0.3);
+        }
+
+        .cart-icon {
+            position: relative;
+            background: var(--sage-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-icon:hover {
+            background: var(--golden-brown);
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--golden-brown);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('resources/hero-dry-fruits.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-text {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            background: var(--sage-green);
+            color: var(--white);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            background: var(--golden-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--deep-charcoal);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--deep-charcoal);
+        }
+
+        .category-description {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--deep-charcoal);
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--sage-green);
+            margin-bottom: 15px;
+        }
+
+        .weight-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weight-btn {
+            padding: 5px 12px;
+            border: 2px solid var(--sage-green);
+            background: var(--white);
+            color: var(--sage-green);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .weight-btn:hover,
+        .weight-btn.selected {
+            background: var(--sage-green);
+            color: var(--white);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--sage-green);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--golden-brown);
+            transform: translateY(-2px);
+        }
+
+        /* Why Choose Us */
+        .why-choose-us {
+            padding: 80px 0;
+            background: var(--natural-beige);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--sage-green);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--deep-charcoal);
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 0;
+            background: var(--sage-green);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .newsletter-btn {
+            padding: 15px 30px;
+            background: var(--golden-brown);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--deep-charcoal);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-charcoal);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: var(--sage-green);
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--sage-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-text {
+                font-size: 18px;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+
+            .search-input:focus {
+                width: 180px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+
+        #loginModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgb(255, 255, 255);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #8B9A7A;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            background: #B8860B;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="resources/logo.png" alt="NaturaDry Logo">
+                    NaturaDry
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        🛒 Cart
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Pure, Premium & Healthy</h1>
+            <p class="hero-text">Nature's Finest Dry Fruits Delivered Fresh</p>
+            <a href="products.html" class="hero-btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=almonds'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/466d0df6eff3ca92c4e98ab37dec9c666d3ad15e.jpg"
+                        alt="Almonds" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Almonds</h3>
+                        <p class="category-description">Premium quality almonds rich in vitamin E and protein</p>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=cashews'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/agrifarmcoltd.com/0b7d8366b642cbf121881a5b0753f175dfe47209.jpg"
+                        alt="Cashews" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Cashews</h3>
+                        <p class="category-description">Creamy cashews packed with healthy fats and minerals</p>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=pistachios'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/0fe26417320b31bd0868147b1f92b8f093e8d6cb.jpg"
+                        alt="Pistachios" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Pistachios</h3>
+                        <p class="category-description">Delicious pistachios perfect for healthy snacking</p>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=walnuts'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/post.healthline.com/01ebefab49297bf755fb04a645e021073083c7a4.jpg"
+                        alt="Walnuts" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Walnuts</h3>
+                        <p class="category-description">Brain-boosting walnuts rich in omega-3 fatty acids</p>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=raisins'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.gourmetfoodworld.com/efc4f923991e6fd791d3e2bbad96b10b3b9d0216.jpg"
+                        alt="Raisins" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Raisins</h3>
+                        <p class="category-description">Naturally sweet raisins packed with iron and fiber</p>
+                    </div>
+                </div>
+
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=mixed'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/4265db5bd90197d41148fb3128da284835756116.jpg"
+                        alt="Mixed Dry Fruits" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Mixed Dry Fruits</h3>
+                        <p class="category-description">Perfect blend of premium nuts and dried fruits</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=mixed'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/4265db5bd90197d41148fb3128da284835756116.jpg"
+                        alt="Mixed Dry Fruits" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Dry apple</h3>
+                        <p class="category-description">Perfect blend of premium nuts and dried fruits</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll"
+                    onclick="window.location.href='products.html?category=mixed'">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/4265db5bd90197d41148fb3128da284835756116.jpg"
+                        alt="Mixed Dry Fruits" class="category-image">
+                    <div class="category-info">
+                        <h3 class="category-name">Dry apple</h3>
+                        <p class="category-description">Perfect blend of premium nuts and dried fruits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Featured Products</h2>
+            <div class="products-grid" id="featured-products-grid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Why Choose NaturaDry</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">100% Organic</h3>
+                    <p class="feature-description">All our dry fruits are sourced from organic farms and are free from
+                        chemicals and preservatives.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">⭐</div>
+                    <h3 class="feature-title">Premium Quality</h3>
+                    <p class="feature-description">We select only the finest grade dry fruits to ensure superior taste
+                        and maximum nutritional value.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Fresh Delivery</h3>
+                    <p class="feature-description">Our products are packed fresh and delivered quickly to maintain their
+                        natural goodness.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💚</div>
+                    <h3 class="feature-title">Health Focused</h3>
+                    <p class="feature-description">Every product is chosen for its health benefits and nutritional value
+                        to support your wellness journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="section-title">Stay Updated with Health Tips</h2>
+            <p>Subscribe to our newsletter for the latest health tips, recipes, and exclusive offers.</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NaturaDry</h4>
+                    <p>Premium quality dry fruits for a healthy lifestyle. Pure, natural, and fresh.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <a href="products.html?category=almonds">Almonds</a>
+                    <a href="products.html?category=cashews">Cashews</a>
+                    <a href="products.html?category=pistachios">Pistachios</a>
+                    <a href="products.html?category=walnuts">Walnuts</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: info@naturadry.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                    <p>Address: 123 Health Street, Wellness City</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 NaturaDry. All rights reserved. | Pure • Premium • Healthy</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- <div id="loginModal">
+        <div class="login-box">
+            <h2>Login Required</h2>
+            <input type="text" id="loginUser" placeholder="Enter Username">
+            <input type="password" id="loginPass" placeholder="Enter Password">
+            <button onclick="checkLogin()">Login</button>
+            <p id="loginError" style="color:red; margin-top:10px; display:none;">Invalid Credentials</p>
+        </div>
+    </div> -->
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize featured products
+        document.addEventListener('DOMContentLoaded', function () {
+            // Display featured products (first 6 products)
+            const featuredProducts = products.slice(0, 6);
+            const grid = document.getElementById('featured-products-grid');
+
+            grid.innerHTML = featuredProducts.map(product => {
+                const minPrice = Math.min(...Object.values(product.price));
+                return `
+                    <div class="product-card animate-on-scroll">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-price">${formatPrice(minPrice)}</p>
+                            <div class="weight-options">
+                                ${Object.keys(product.price).map(weight => `
+                                    <button class="weight-btn" onclick="selectWeight(${product.id}, ${weight})">${weight}g</button>
+                                `).join('')}
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id}, ${Object.keys(product.price)[0]})">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Initialize animations
+            initializeAnimations();
+        });
+
+        // Newsletter form handler
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('.newsletter-input').value;
+            showNotification('Thank you for subscribing! Welcome to the NaturaDry family.', 'success');
+            event.target.reset();
+        }
+
+        // Handle URL parameters for category filtering
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+        if (category) {
+            // Filter products when coming from category links
+            filterProducts(category);
+        }
+    </script>
+
+    <script>
+        // Stored credentials
+        const validUsername = "admin";
+        const validPassword = "12345";
+
+        function checkLogin() {
+            let user = document.getElementById("loginUser").value;
+            let pass = document.getElementById("loginPass").value;
+
+            if (user === validUsername && pass === validPassword) {
+                document.getElementById("loginModal").style.display = "none";
+            } else {
+                document.getElementById("loginError").style.display = "block";
+            }
+        }
+
+        // Show modal on page load
+        window.onload = () => {
+            document.getElementById("loginModal").style.display = "flex";
+        };
+    </script>
+</body>
+
+</html>

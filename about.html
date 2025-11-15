@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About NaturaDry - Our Story & Health Benefits | NaturaDry</title>
+    <meta name="description" content="Learn about NaturaDry's commitment to premium quality dry fruits, our sourcing standards, and the amazing health benefits of our organic products.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --sage-green: #8B9A7A;
+            --golden-brown: #B8860B;
+            --soft-cream: #F5F5DC;
+            --deep-charcoal: #2F2F2F;
+            --natural-beige: #FAF7F2;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--natural-beige);
+            color: var(--deep-charcoal);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation (same as other pages) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(139, 154, 122, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--sage-green);
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-charcoal);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--sage-green);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--sage-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-bar {
+            position: relative;
+        }
+        
+        .search-input {
+            padding: 8px 15px;
+            border: 2px solid var(--sage-green);
+            border-radius: 25px;
+            background: var(--white);
+            font-size: 14px;
+            width: 200px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            width: 250px;
+            box-shadow: 0 0 10px rgba(139, 154, 122, 0.3);
+        }
+        
+        .cart-icon {
+            position: relative;
+            background: var(--sage-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cart-icon:hover {
+            background: var(--golden-brown);
+            transform: scale(1.05);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--golden-brown);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-top: 70px;
+            padding: 80px 0;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('resources/hero-dry-fruits.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .page-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .page-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Story Section */
+        .story-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .story-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .story-content h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            color: var(--deep-charcoal);
+            margin-bottom: 25px;
+        }
+        
+        .story-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .story-highlight {
+            background: var(--natural-beige);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--sage-green);
+            margin: 25px 0;
+        }
+        
+        .story-highlight p {
+            font-style: italic;
+            color: var(--deep-charcoal);
+            margin: 0;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+            background: var(--natural-beige);
+        }
+        
+        .section-title {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--deep-charcoal);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .value-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .value-icon {
+            font-size: 48px;
+            color: var(--sage-green);
+            margin-bottom: 20px;
+        }
+        
+        .value-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--deep-charcoal);
+        }
+        
+        .value-description {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Health Benefits Section */
+        .health-benefits {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .benefits-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        .benefits-intro p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .benefits-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 25px;
+            background: var(--natural-beige);
+            color: var(--deep-charcoal);
+            border: 2px solid var(--sage-green);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover, .tab-button.active {
+            background: var(--sage-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .benefit-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .benefit-info h3 {
+            font-size: 24px;
+            color: var(--sage-green);
+            margin-bottom: 15px;
+        }
+        
+        .benefit-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--natural-beige);
+            border-radius: 10px;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--sage-green);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .benefit-visual {
+            text-align: center;
+        }
+        
+        .benefit-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Quality Standards */
+        .quality-section {
+            padding: 80px 0;
+            background: var(--natural-beige);
+        }
+        
+        .quality-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .quality-text h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            color: var(--deep-charcoal);
+            margin-bottom: 25px;
+        }
+        
+        .quality-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .quality-features {
+            list-style: none;
+        }
+        
+        .quality-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quality-features .icon {
+            color: var(--sage-green);
+            font-size: 20px;
+        }
+        
+        .certification-badges {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: var(--sage-green);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quality-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-slide {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .testimonial-text {
+            font-size: 18px;
+            font-style: italic;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--deep-charcoal);
+        }
+        
+        .testimonial-rating {
+            margin-top: 15px;
+            color: #ffc107;
+            font-size: 20px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--sage-green), var(--golden-brown));
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .cta-content h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 15px 30px;
+            background: var(--white);
+            color: var(--sage-green);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .cta-btn.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .cta-btn.secondary:hover {
+            background: var(--white);
+            color: var(--sage-green);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 36px;
+            }
+            
+            .story-layout,
+            .benefit-details,
+            .quality-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .benefits-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-input {
+                width: 150px;
+            }
+            
+            .search-input:focus {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="resources/logo.png" alt="NaturaDry Logo">
+                    NaturaDry
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        🛒 Cart
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">About NaturaDry</h1>
+            <p class="page-subtitle">Our commitment to premium quality, health, and sustainability in every product we offer</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-layout">
+                <div class="story-content">
+                    <h2>Our Story</h2>
+                    <p>
+                        Founded in 2018, NaturaDry began with a simple mission: to bring the finest quality dry fruits from around the world directly to your table. Our founders, passionate about healthy living and sustainable sourcing, recognized the need for premium, organic dry fruits that maintain their natural nutritional value.
+                    </p>
+                    <p>
+                        What started as a small family business has grown into a trusted brand serving thousands of health-conscious customers across the country. We work directly with farmers and cooperatives in California, Iran, Kashmir, and other premium growing regions to ensure every product meets our exacting standards.
+                    </p>
+                    <div class="story-highlight">
+                        <p>"We believe that nature's finest foods should be accessible to everyone, without compromise on quality or sustainability."</p>
+                    </div>
+                    <p>
+                        Today, NaturaDry is synonymous with premium quality, exceptional taste, and unwavering commitment to health and wellness. Every product in our collection is carefully selected, tested, and packaged to deliver the perfect combination of nutrition and flavor.
+                    </p>
+                </div>
+                <div class="story-image-container">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/4265db5bd90197d41148fb3128da284835756116.jpg" alt="Our Story" class="story-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3 class="value-title">Organic & Natural</h3>
+                    <p class="value-description">
+                        We source only organic, chemical-free dry fruits from certified farms. Every product is naturally processed without artificial additives or preservatives.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">⭐</div>
+                    <h3 class="value-title">Premium Quality</h3>
+                    <p class="value-description">
+                        Our rigorous selection process ensures only the finest grade dry fruits make it to your table. We stand behind every product with a 100% satisfaction guarantee.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3 class="value-title">Fair Trade</h3>
+                    <p class="value-description">
+                        We work directly with farmers and cooperatives, ensuring fair prices and sustainable farming practices that benefit local communities.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">💚</div>
+                    <h3 class="value-title">Health Focused</h3>
+                    <p class="value-description">
+                        Every product is chosen for its nutritional benefits and health-promoting properties. We're committed to supporting your wellness journey.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🌍</div>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-description">
+                        From eco-friendly packaging to carbon-neutral shipping, we're committed to minimizing our environmental impact at every step.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">👨‍👩‍👧‍👦</div>
+                    <h3 class="value-title">Community</h3>
+                    <p class="value-description">
+                        We're more than a brand – we're a community of health enthusiasts dedicated to sharing knowledge and supporting healthy lifestyles.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Benefits Section -->
+    <section class="health-benefits">
+        <div class="container">
+            <h2 class="section-title">Health Benefits of Dry Fruits</h2>
+            <div class="benefits-intro">
+                <p>
+                    Dry fruits are nature's nutritional powerhouses, packed with essential vitamins, minerals, healthy fats, and antioxidants. Our premium selection offers targeted health benefits to support your wellness goals.
+                </p>
+            </div>
+            
+            <div class="benefits-tabs">
+                <button class="tab-button active" onclick="showTab('heart')">Heart Health</button>
+                <button class="tab-button" onclick="showTab('brain')">Brain Function</button>
+                <button class="tab-button" onclick="showTab('energy')">Energy & Vitality</button>
+                <button class="tab-button" onclick="showTab('immunity')">Immunity</button>
+                <button class="tab-button" onclick="showTab('digestion')">Digestive Health</button>
+            </div>
+            
+            <!-- Heart Health Tab -->
+            <div class="tab-content active" id="heart-tab">
+                <div class="benefit-details">
+                    <div class="benefit-info">
+                        <h3>Heart-Healthy Nutrition</h3>
+                        <p>
+                            Almonds and walnuts are rich in monounsaturated fats and omega-3 fatty acids, which help reduce bad cholesterol (LDL) while increasing good cholesterol (HDL). Regular consumption can lower the risk of heart disease by up to 30%.
+                        </p>
+                        <p>
+                            Our premium selection includes California almonds and Kashmiri walnuts, both renowned for their exceptional heart-health benefits and superior nutritional profiles.
+                        </p>
+                        <div class="benefit-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">30%</div>
+                                <div class="stat-label">Reduced Heart Disease Risk</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">49g</div>
+                                <div class="stat-label">Healthy Fats per 100g</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">Zero</div>
+                                <div class="stat-label">Cholesterol</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">270mg</div>
+                                <div class="stat-label">Magnesium per 100g</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefit-visual">
+                        <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/466d0df6eff3ca92c4e98ab37dec9c666d3ad15e.jpg" alt="Heart Healthy Almonds" class="benefit-image">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Brain Function Tab -->
+            <div class="tab-content" id="brain-tab">
+                <div class="benefit-details">
+                    <div class="benefit-info">
+                        <h3>Cognitive Enhancement</h3>
+                        <p>
+                            Walnuts, often called "brain food," contain high levels of omega-3 fatty acids and antioxidants that support cognitive function and memory. Almonds provide vitamin E, which protects brain cells from oxidative stress.
+                        </p>
+                        <p>
+                            Regular consumption of these nuts has been linked to improved focus, better memory retention, and reduced risk of age-related cognitive decline.
+                        </p>
+                        <div class="benefit-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2.5g</div>
+                                <div class="stat-label">Omega-3 per 100g Walnuts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">25mg</div>
+                                <div class="stat-label">Vitamin E per 100g</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">15%</div>
+                                <div class="stat-label">Improved Memory</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">21g</div>
+                                <div class="stat-label">Protein per 100g</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefit-visual">
+                        <img src="https://kimi-web-img.moonshot.cn/img/post.healthline.com/01ebefab49297bf755fb04a645e021073083c7a4.jpg" alt="Brain Boosting Walnuts" class="benefit-image">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Energy Tab -->
+            <div class="tab-content" id="energy-tab">
+                <div class="benefit-details">
+                    <div class="benefit-info">
+                        <h3>Natural Energy Boost</h3>
+                        <p>
+                            Dates and raisins provide quick, sustained energy through natural sugars combined with fiber. Cashews and pistachios offer protein and healthy fats for long-lasting energy without the crash associated with processed snacks.
+                        </p>
+                        <p>
+                            Perfect for pre-workout fuel, afternoon pick-me-ups, or maintaining energy levels throughout busy days.
+                        </p>
+                        <div class="benefit-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">63g</div>
+                                <div class="stat-label">Natural Sugars per 100g Dates</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">18g</div>
+                                <div class="stat-label">Protein per 100g Cashews</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">7g</div>
+                                <div class="stat-label">Fiber per 100g</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4-6hrs</div>
+                                <div class="stat-label">Sustained Energy</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefit-visual">
+                        <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/130f32501d0bf8a38063090ecae9e1ce1527aeb5.jpg" alt="Energy Boosting Dates" class="benefit-image">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Immunity Tab -->
+            <div class="tab-content" id="immunity-tab">
+                <div class="benefit-details">
+                    <div class="benefit-info">
+                        <h3>Immune System Support</h3>
+                        <p>
+                            Pistachios and cashews are rich in zinc and selenium, essential minerals for immune function. Almonds provide vitamin E, a powerful antioxidant that protects cells and supports immune response.
+                        </p>
+                        <p>
+                            Regular consumption can help strengthen your body's natural defenses and reduce susceptibility to common illnesses.
+                        </p>
+                        <div class="benefit-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2.2mg</div>
+                                <div class="stat-label">Zinc per 100g Cashews</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">7.8μg</div>
+                                <div class="stat-label">Selenium per 100g Brazil Nuts</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">25%</div>
+                                <div class="stat-label">Daily Vitamin E per 100g</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">30%</div>
+                                <div class="stat-label">Improved Immunity</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefit-visual">
+                        <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/0fe26417320b31bd0868147b1f92b8f093e8d6cb.jpg" alt="Immunity Boosting Pistachios" class="benefit-image">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Digestion Tab -->
+            <div class="tab-content" id="digestion-tab">
+                <div class="benefit-details">
+                    <div class="benefit-info">
+                        <h3>Digestive Wellness</h3>
+                        <p>
+                            Figs and raisins are excellent sources of dietary fiber, promoting healthy digestion and regular bowel movements. The natural enzymes in dates aid in food breakdown and nutrient absorption.
+                        </p>
+                        <p>
+                            Our fiber-rich selection supports gut health, prevents constipation, and promotes the growth of beneficial gut bacteria.
+                        </p>
+                        <div class="benefit-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">9.8g</div>
+                                <div class="stat-label">Fiber per 100g Figs</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3.7g</div>
+                                <div class="stat-label">Fiber per 100g Raisins</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">40%</div>
+                                <div class="stat-label">Daily Fiber Needs</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">100%</div>
+                                <div class="stat-label">Natural Processing</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="benefit-visual">
+                        <img src="https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/3bd4b015cc5e67d1f9a4e63f8f24896777d1fc94.jpg" alt="Digestive Health Figs" class="benefit-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Standards Section -->
+    <section class="quality-section">
+        <div class="container">
+            <div class="quality-content">
+                <div class="quality-text">
+                    <h2>Our Quality Standards</h2>
+                    <p>
+                        At NaturaDry, quality isn't just a promise – it's our foundation. Every product undergoes rigorous testing and quality control measures to ensure it meets our premium standards.
+                    </p>
+                    <p>
+                        We partner only with certified organic farms and cooperatives that share our commitment to excellence, sustainability, and ethical practices.
+                    </p>
+                    
+                    <ul class="quality-features">
+                        <li>
+                            <span class="icon">✅</span>
+                            <span>100% Organic Certification</span>
+                        </li>
+                        <li>
+                            <span class="icon">🔬</span>
+                            <span>Laboratory Tested for Purity</span>
+                        </li>
+                        <li>
+                            <span class="icon">📦</span>
+                            <span>Vacuum-Sealed Fresh Packaging</span>
+                        </li>
+                        <li>
+                            <span class="icon">🌡️</span>
+                            <span>Temperature-Controlled Storage</span>
+                        </li>
+                        <li>
+                            <span class="icon">🚚</span>
+                            <span>Fast, Fresh Delivery</span>
+                        </li>
+                        <li>
+                            <span class="icon">💯</span>
+                            <span>100% Satisfaction Guarantee</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="certification-badges">
+                        <div class="badge">
+                            <span>🌿</span>
+                            <span>USDA Organic</span>
+                        </div>
+                        <div class="badge">
+                            <span>🌍</span>
+                            <span>Fair Trade</span>
+                        </div>
+                        <div class="badge">
+                            <span>🔬</span>
+                            <span>Lab Tested</span>
+                        </div>
+                        <div class="badge">
+                            <span>♻️</span>
+                            <span>Eco-Friendly</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="quality-image-container">
+                    <img src="https://kimi-web-img.moonshot.cn/img/tassyam.com/30353cf7d176b8aa2dd78ab59b770aa6dbd3555d.jpg" alt="Quality Standards" class="quality-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="splide testimonial-slider" id="testimonial-slider">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="testimonial-slide">
+                                <p class="testimonial-text">
+                                    "The quality of NaturaDry's products is unmatched. I've been ordering almonds and walnuts for over a year now, and they're always fresh and delicious. My family's health has improved significantly since we made the switch."
+                                </p>
+                                <div class="testimonial-author">- Maria Rodriguez</div>
+                                <div class="testimonial-rating">★★★★★</div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="testimonial-slide">
+                                <p class="testimonial-text">
+                                    "As a fitness enthusiast, I rely on NaturaDry for my daily nutrition needs. Their mixed dry fruits are perfect for pre and post-workout energy. The quality is consistently excellent."
+                                </p>
+                                <div class="testimonial-author">- David Kim</div>
+                                <div class="testimonial-rating">★★★★★</div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="testimonial-slide">
+                                <p class="testimonial-text">
+                                    "I love that NaturaDry is committed to organic and sustainable practices. It feels good to support a company that cares about both health and the environment. The products speak for themselves!"
+                                </p>
+                                <div class="testimonial-author">- Jennifer Chen</div>
+                                <div class="testimonial-rating">★★★★★</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Experience Premium Quality?</h2>
+                <p>Join thousands of health-conscious customers who trust NaturaDry for their nutritional needs.</p>
+                <div class="cta-buttons">
+                    <a href="products.html" class="cta-btn">Shop Now</a>
+                    <a href="contact.html" class="cta-btn secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="main.js"></script>
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Initialize testimonial slider
+        document.addEventListener('DOMContentLoaded', function() {
+            new Splide('#testimonial-slider', {
+                type: 'loop',
+                autoplay: true,
+                interval: 5000,
+                arrows: false,
+                pagination: true,
+                pauseOnHover: true
+            }).mount();
+            
+            // Add scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [20, 0],
+                            duration: 600,
+                            easing: 'easeOutCubic',
+                            delay: anime.stagger(100)
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.value-card, .benefit-details, .quality-features li').forEach(el => {
+                el.style.opacity = '0';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
